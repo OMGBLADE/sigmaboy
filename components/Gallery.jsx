@@ -8,6 +8,25 @@ import { EXHIBITS } from "@/lib/content";
 
 const letter = (i) => String.fromCharCode(65 + i);
 
+function ExhibitImage({ src, alt, onLoad }) {
+  const [unoptimized, setUnoptimized] = useState(false);
+  return (
+    <Image
+      key={unoptimized ? "raw" : "opt"}
+      src={src}
+      alt={alt}
+      fill
+      sizes="(max-width: 767px) 92vw, (max-width: 1099px) 46vw, 31vw"
+      className="exhibit__img"
+      unoptimized={unoptimized}
+      onLoad={onLoad}
+      onError={() => {
+        if (!unoptimized) setUnoptimized(true);
+      }}
+    />
+  );
+}
+
 export default function Gallery() {
   const root = useRef(null);
   const [active, setActive] = useState(null);
@@ -109,12 +128,9 @@ export default function Gallery() {
                 <div className="exhibit__frame" style={{ aspectRatio: `${ex.width} / ${ex.height}` }}>
                   <div className="exhibit__parallax">
                     <div className="exhibit__media">
-                      <Image
+                      <ExhibitImage
                         src={ex.src}
                         alt={`${label}: ${ex.caption}`}
-                        fill
-                        sizes="(max-width: 767px) 92vw, (max-width: 1099px) 46vw, 31vw"
-                        className="exhibit__img"
                         onLoad={() => refreshSoon()}
                       />
                     </div>
