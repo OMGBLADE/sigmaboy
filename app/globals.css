@@ -254,13 +254,14 @@ html.js-ready [data-intro] {
 .hero__photo {
   position: relative;
   overflow: hidden;
+  background: var(--ink);
 }
 
 .hero__photo::after {
   content: "";
   position: absolute;
   inset: 0;
-  box-shadow: inset 0 0 80px 10px rgba(0, 0, 0, 0.6);
+  box-shadow: inset 0 0 48px 4px rgba(10, 10, 11, 0.22);
   pointer-events: none;
 }
 
